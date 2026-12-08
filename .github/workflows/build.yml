@@ -25,9 +25,9 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate Android runner files
+      - name: Generate Android & iOS runner files
         run: |
-          flutter create --platforms=android --org com.chuchi.app --project-name chuchi .
+          flutter create --platforms=android,ios --org com.chuchi.app --project-name chuchi .
           sed -i 's/android:label="chuchi"/android:label="Chuchi"/' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies & generate app icon
@@ -63,9 +63,9 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate iOS runner files
+      - name: Generate iOS & Android runner files
         run: |
-          flutter create --platforms=ios --org com.chuchi.app --project-name chuchi .
+          flutter create --platforms=android,ios --org com.chuchi.app --project-name chuchi .
           sed -i '' 's/<string>chuchi<\/string>/<string>Chuchi<\/string>/g' ios/Runner/Info.plist
 
       - name: Install dependencies & generate app icon
