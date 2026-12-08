@@ -26,10 +26,14 @@ jobs:
           cache: true
 
       - name: Generate Android runner files
-        run: flutter create --platforms=android --org com.chuchi.app --project-name chuchi .
+        run: |
+          flutter create --platforms=android --org com.chuchi.app --project-name chuchi .
+          sed -i 's/android:label="chuchi"/android:label="Chuchi"/' android/app/src/main/AndroidManifest.xml
 
-      - name: Install dependencies
-        run: flutter pub get
+      - name: Install dependencies & generate app icon
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
 
       - name: Analyze & run tests
         run: |
@@ -60,10 +64,14 @@ jobs:
           cache: true
 
       - name: Generate iOS runner files
-        run: flutter create --platforms=ios --org com.chuchi.app --project-name chuchi .
+        run: |
+          flutter create --platforms=ios --org com.chuchi.app --project-name chuchi .
+          sed -i '' 's/<string>chuchi<\/string>/<string>Chuchi<\/string>/g' ios/Runner/Info.plist
 
-      - name: Install dependencies
-        run: flutter pub get
+      - name: Install dependencies & generate app icon
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
 
       - name: Build iOS app (no codesign)
         run: flutter build ios --release --no-codesign

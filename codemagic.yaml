@@ -11,9 +11,12 @@ workflows:
       - name: Generate Android and iOS runners
         script: |
           flutter create --platforms=android,ios --org com.chuchi.app --project-name chuchi .
-      - name: Get Flutter packages
+          sed -i '' 's/android:label="chuchi"/android:label="Chuchi"/' android/app/src/main/AndroidManifest.xml
+          sed -i '' 's/<string>chuchi<\/string>/<string>Chuchi<\/string>/g' ios/Runner/Info.plist
+      - name: Get Flutter packages & generate app icon
         script: |
           flutter pub get
+          dart run flutter_launcher_icons
       - name: Run Flutter tests
         script: |
           flutter test
