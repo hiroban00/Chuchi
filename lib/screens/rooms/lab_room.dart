@@ -165,7 +165,7 @@ class _PotionFlaskCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'x$qty · Arrastra/toca',
+                  'x$quantity · Arrastra/toca',
                   style: const TextStyle(
                     fontSize: 10,
                     color: Color(0xFF5E35B1),
