@@ -1,0 +1,34 @@
+name: chuchi
+description: "Chuchi - Mascota virtual 2D multiplataforma inspirada en Pou."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  hive_flutter: ^1.1.0
+  provider: ^6.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/chuchi/
+    - assets/images/clothes/hats/
+    - assets/images/clothes/glasses/
+    - assets/images/clothes/shirts/
+    - assets/images/clothes/suits/
+    - assets/images/clothes/accessories/
+    - assets/images/items/food/
+    - assets/images/items/potions/
+    - assets/images/items/tools/
+    - assets/images/rooms/
