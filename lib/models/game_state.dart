@@ -13,6 +13,7 @@ class GameState {
     required this.level,
     required this.experience,
     required this.isSleeping,
+    this.christmasMode = true,
     required this.currentRoom,
     required this.foodInventory,
     required this.potionInventory,
@@ -28,15 +29,18 @@ class GameState {
       fun: 80.0,
       energy: 90.0,
       cleanliness: 95.0,
-      coins: 100,
+      coins: 150,
       level: 1,
       experience: 0,
       isSleeping: false,
+      christmasMode: true,
       currentRoom: RoomType.kitchen,
       foodInventory: const {
         'apple': 3,
         'strawberry': 2,
         'milk': 1,
+        'gingerbread': 1,
+        'candy_cane': 1,
       },
       potionInventory: const {
         'health_potion': 1,
@@ -58,6 +62,7 @@ class GameState {
   final int level;
   final int experience;
   final bool isSleeping;
+  final bool christmasMode;
   final RoomType currentRoom;
   final Map<String, int> foodInventory;
   final Map<String, int> potionInventory;
@@ -77,6 +82,7 @@ class GameState {
     int? level,
     int? experience,
     bool? isSleeping,
+    bool? christmasMode,
     RoomType? currentRoom,
     Map<String, int>? foodInventory,
     Map<String, int>? potionInventory,
@@ -96,6 +102,7 @@ class GameState {
           ? 0
           : (experience ?? this.experience),
       isSleeping: isSleeping ?? this.isSleeping,
+      christmasMode: christmasMode ?? this.christmasMode,
       currentRoom: currentRoom ?? this.currentRoom,
       foodInventory: foodInventory ?? this.foodInventory,
       potionInventory: potionInventory ?? this.potionInventory,
@@ -116,6 +123,7 @@ class GameState {
       'level': level,
       'experience': experience,
       'isSleeping': isSleeping,
+      'christmasMode': christmasMode,
       'currentRoom': currentRoom.name,
       'foodInventory': foodInventory,
       'potionInventory': potionInventory,
@@ -186,6 +194,7 @@ class GameState {
       level: (json['level'] as num?)?.toInt() ?? defaults.level,
       experience: (json['experience'] as num?)?.toInt() ?? defaults.experience,
       isSleeping: json['isSleeping'] as bool? ?? defaults.isSleeping,
+      christmasMode: json['christmasMode'] as bool? ?? defaults.christmasMode,
       currentRoom: RoomType.fromName(json['currentRoom']?.toString()),
       foodInventory:
           rawFood is Map ? foodInventory : defaults.foodInventory,

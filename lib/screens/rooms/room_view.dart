@@ -104,8 +104,11 @@ class RoomView extends StatelessWidget {
           ),
         ),
 
-        // Decoración ambiental de tulipanes en paredes y esquinas.
-        TulipDecorLayer(room: room),
+        // Decoración ambiental de tulipanes (con modo navideño) en paredes y esquinas.
+        TulipDecorLayer(
+          room: room,
+          christmasMode: controller.state.christmasMode,
+        ),
 
         // Capas extra de la habitación (ej. oscuridad del dormitorio, lámpara).
         ...roomOverlays,

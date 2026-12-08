@@ -17,6 +17,7 @@ void main() {
         level: 3,
         experience: 140,
         isSleeping: true,
+        christmasMode: false,
         currentRoom: RoomType.bedroom,
         ownedClothingIds: const ['hat_crown', 'glasses_cool'],
         equippedClothing: const {
@@ -36,6 +37,7 @@ void main() {
       expect(restored.level, 3);
       expect(restored.experience, 140);
       expect(restored.isSleeping, isTrue);
+      expect(restored.christmasMode, isFalse);
       expect(restored.currentRoom, RoomType.bedroom);
       expect(restored.ownedClothingIds, ['hat_crown', 'glasses_cool']);
       expect(restored.equippedClothing[ClothingSlot.hat], 'hat_crown');

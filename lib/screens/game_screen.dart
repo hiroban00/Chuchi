@@ -186,7 +186,17 @@ class _GameScreenState extends State<GameScreen> {
               children: [
                 TopStatusHud(state: controller.state),
                 const SizedBox(height: 10),
-                _RoomTitlePill(room: currentRoom),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    _RoomTitlePill(room: currentRoom),
+                    const SizedBox(width: 8),
+                    _ChristmasTogglePill(
+                      active: controller.state.christmasMode,
+                      onTap: controller.toggleChristmasMode,
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -254,6 +264,53 @@ class _GameScreenState extends State<GameScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ChristmasTogglePill extends StatelessWidget {
+  const _ChristmasTogglePill({
+    required this.active,
+    required this.onTap,
+  });
+
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: active
+          ? const Color(0xFFD32F2F).withValues(alpha: 0.92)
+          : Colors.white.withValues(alpha: 0.85),
+      borderRadius: BorderRadius.circular(20),
+      elevation: 2,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.ac_unit_rounded,
+                size: 16,
+                color: active ? Colors.white : const Color(0xFF795548),
+              ),
+              const SizedBox(width: 4),
+              Text(
+                'Navidad',
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                  color: active ? Colors.white : const Color(0xFF5D4037),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

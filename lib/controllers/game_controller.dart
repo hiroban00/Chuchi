@@ -329,6 +329,11 @@ class GameController extends ChangeNotifier {
     _commitState(_state.copyWith(isSleeping: !_state.isSleeping));
   }
 
+  /// Activa o desactiva la ambientación navideña en las habitaciones.
+  void toggleChristmasMode() {
+    _commitState(_state.copyWith(christmasMode: !_state.christmasMode));
+  }
+
   /// Interacción con la pelota en la Sala de Juegos.
   bool playWithBall() {
     if (_state.isSleeping) return false;
